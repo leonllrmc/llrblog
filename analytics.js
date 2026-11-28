@@ -7,6 +7,8 @@
 // Google consent mode is set as well, ads storage stays denied in every case.
 (function () {
    const TAG_ID = "G-RG0P138MY0";
+   const SUBJECT = "articles"; // "...see which <SUBJECT> are read" in the banner
+   // shared with the main site (same origin), so one choice covers both
    const STORAGE_KEY = "llr-analytics-consent"; // "granted" | "denied"
 
    window.dataLayer = window.dataLayer || [];
@@ -69,13 +71,10 @@
       banner.setAttribute("role", "dialog");
       banner.setAttribute("aria-label", "Cookie consent");
       banner.innerHTML = `
-         <div class="card-content">
-            <span class="card-title">Cookies</span>
-            <p>I use Google Analytics to count visits and see which articles are read.
-            It only loads if you accept, and you can change your mind any time
-            with the "Cookie settings" link at the bottom of the page.</p>
-         </div>
-         <div class="card-action">
+         <p class="cookie-text"><b>Cookies:</b> I use Google Analytics to count visits and see which ${SUBJECT} are read.
+         It only loads if you accept, and you can change your mind any time
+         with the "Cookie settings" link at the bottom of the page.</p>
+         <div class="cookie-actions">
             <button type="button" class="btn-flat cookie-decline" data-choice="denied">Decline</button>
             <button type="button" class="btn cookie-accept" data-choice="granted">Accept</button>
          </div>`;
