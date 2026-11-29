@@ -6,6 +6,8 @@
 // time with llrCookieSettings() (the "Cookie settings" link in the footer).
 // Google consent mode is set as well, ads storage stays denied in every case.
 (function () {
+   // Google tag (G-... / GT-...) or Tag Manager container (GTM-...).
+   // The leonllr.ch build replaces it with the tag of leonllr.ch/blog.
    const TAG_ID = "G-RG0P138MY0";
    const SUBJECT = "articles"; // "...see which <SUBJECT> are read" in the banner
    // shared with the main site (same origin), so one choice covers both
@@ -33,11 +35,12 @@
       gtag("consent", "update", { analytics_storage: "granted" });
       if (loaded) return;
       loaded = true;
+      const isContainer = TAG_ID.startsWith("GTM-");
       gtag("js", new Date());
-      gtag("config", TAG_ID);
+      if (!isContainer) gtag("config", TAG_ID); // a container configures its own tags
       const script = document.createElement("script");
       script.async = true;
-      script.src = "https://www.googletagmanager.com/gtag/js?id=" + TAG_ID;
+      script.src = "https://www.googletagmanager.com/" + (isContainer ? "gtm.js" : "gtag/js") + "?id=" + TAG_ID;
       document.head.appendChild(script);
    }
 
