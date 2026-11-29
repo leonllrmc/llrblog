@@ -119,5 +119,13 @@
     <author>leonllrmc</author>
     <pubDate>Sat, 07 Jul 2026 13:44:17 +0200</pubDate>
   </item>
+
+    <item>
+    <title>PCB MK3: You can (not) use the ICE40HX8K</title>
+    <link>https://leonllr.ch/blog/projects/snes-cpu/article/mk3_1/</link>
+    <description>To overcome the limitation of the current FPGA, a new approach was choosen which turns out to work very well</description>
+    <author>leonllrmc</author>
+    <pubDate>Sun, 29 Nov 2026 16:38:00 +0200</pubDate>
+  </item>
 </channel>
 </rss>
