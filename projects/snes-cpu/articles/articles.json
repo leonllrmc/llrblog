@@ -79,10 +79,10 @@
          "top_background": "/img/Screenshot_2026-07-01_163931.png"
       },
       "mk3_1": {
-         "publish_date": "04/07/2026 13:44",
-         "title": "Promising results from Circling back to the start (snestang)",
-         "description": "After more reimplementation, I circled back to snestang, which is giving promising results",
-         "top_background": "/img/Screenshot_2026-07-01_163931.png"
+         "publish_date": "29/11/2026 16:14",
+         "title": "PCB MK3: You can (not) use the ICE40HX8K",
+         "description": "To overcome the limitation of the current FPGA, a new approach was choosen which turns out to work very well",
+         "top_background": "/img/1795962182717.jpg"
       }
    },
    "_ignore": {
