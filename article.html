@@ -56,40 +56,41 @@
    </div>
 
    <hr><br>
-   <div id="cusdis_thread"
-      data-host="https://cusdis.com"
-      data-app-id="23eacf3a-88f2-4cb8-8cd6-fb788664fd46"
-      data-page-id="${articleName}"
-      data-page-url="https://llrblog.vercel.app/projects/snes-cpu/article/${articleName}"
-      data-page-title="${title}"
-      data-theme='dark'
-   ></div>
+   <!-- Comments: giscus, stored as GitHub Discussions of leonllrmc/llrblog (https://giscus.app).
+        Each article gets one thread, named "<project>/<article>", so the Vercel deployment
+        and leonllr.ch/blog share the same comments. -->
+   <div id="comments" class="giscus"></div>
 
    <script>
-      (async () => {
-         const cusdis_thread_el = document.getElementById('cusdis_thread');
+      (() => {
+         const [ , projectName, articleName] = window.location.pathname.match(/\/projects\/([^/]+)\/article\/([^/]+)/) || [];
+         if (!projectName) return;
 
-         let [ , , projectName, , articleName] = window.location.toString().split("#")[0].match(/\/projects\/(.*)\/article\/(.*)/g)[0].split("/");
+         const config = {
+            "repo": "leonllrmc/llrblog",
+            "repo-id": "R_kgDONlxcpA",
+            "category": "Announcements",
+            "category-id": "DIC_kwDONlxcpM4DMPxm",
+            "mapping": "specific",
+            "term": `${projectName}/${articleName}`,
+            "strict": "1",
+            "reactions-enabled": "1",
+            "emit-metadata": "0",
+            "input-position": "top",
+            "theme": "dark",
+            "lang": "en",
+            "loading": "lazy",
+         };
 
-         let articlesObj = await fetch(`/projects/${projectName}/articles/articles.json`).then(r => r.json()).catch(console.error);
-         let articleObj = articlesObj.articles_metadata[articleName];
-
-         let { title, top_background, description, publish_date } = articleObj;
-
-         cusdis_thread_el.attributes["data-page-id"].value = articleName;
-         cusdis_thread_el.attributes["data-page-url"].value = `https://llrblog.vercel.app/projects/snes-cpu/article/${articleName}`;
-         cusdis_thread_el.attributes["data-page-title"].value = title;
-
-         //eval(fetch("https://cusdis.com/js/cusdis.es.js").then(r => r.text()).catch(console.error));
-         let cusdis_script = document.createElement("script"); // fix for name replacement before cusdis loads
-         cusdis_script.src = "https://cusdis.com/js/cusdis.es.js";
-         document.head.appendChild(cusdis_script);
-
-         cusdis_script.addEventListener("load", () => window.CUSDIS.setTheme('dark'));
+         const giscus = document.createElement("script");
+         giscus.src = "https://giscus.app/client.js";
+         for (const [key, value] of Object.entries(config)) giscus.setAttribute(`data-${key}`, value);
+         giscus.crossOrigin = "anonymous";
+         giscus.async = true;
+         document.getElementById("comments").after(giscus);
       })();
    </script>
 
-   <!-- <script async defer src="https://cusdis.com/js/cusdis.es.js"></script> -->
    
    <script src="/article.js"></script>
          
