@@ -240,6 +240,24 @@ html {
    overflow-x: auto;
 }
 
+/* LaTeX formulas (KaTeX) and Mermaid diagrams, see rich-content.js */
+#article-markdown .math-display {
+   display: block;
+   max-width: 100%;
+   overflow-x: auto;
+   overflow-y: hidden;
+}
+
+#article-markdown pre.mermaid {
+   text-align: center;
+   background: none;
+}
+
+#article-markdown pre.mermaid svg {
+   max-width: 100%;
+   height: auto;
+}
+
 /* long words / URLs (e.g. an email address) wrap instead of widening the page */
 h1, h2, h3, h4, h5, p, li, a {
    overflow-wrap: break-word;

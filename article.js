@@ -38,7 +38,8 @@ async function renderProjectInfos(projectName, articleName)
       window.location.assign("https://http.cat/500");
    }));
 
-   articleBodyMarkdown.innerHTML = markdownDecoder.makeHtml(articleText);
+   articleBodyMarkdown.innerHTML = llrRich.markdownToHtml(markdownDecoder, articleText);
+   llrRich.render(articleBodyMarkdown); // LaTeX math + Mermaid diagrams
 
    var elems = document.querySelectorAll('.carousel');
    var instances = M.Carousel.init(elems, carousel_options);
